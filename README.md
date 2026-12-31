@@ -17,7 +17,7 @@ A local-first, single-room terminal chat app built with [OpenTUI](https://github
 │ ● thinhphoenix  15:23                                        │ ● alice (you)            │
 │   hi there                                                   │ ● thinhphoenix           │
 │                                                              │                          │
-│ ⣾ thinhphoenix đang nhập                                     │ TRACKER                  │
+│ ⠋ thinhphoenix đang nhập                                     │ TRACKER                  │
 │ ╭──────────────────────────────────────────────────────────╮ │ bittorrent 8/12 · 1 remote│
 │ │ › Message #general                                       │ │ ~/.lazychat/lazychat.db  │
 │ │ enter send · shift+enter newline      ctrl+p commands    │ │ sqlite · 12 messages     │
@@ -79,7 +79,7 @@ lazychat --name bob
 - **Zero-config launch.** `lazychat` goes straight into the chat. Built-in public trackers and an automatic display name mean there is nothing to configure before typing.
 - **Local SQLite storage.** Messages, the saved default name, and local presence live in `~/.lazychat/lazychat.db` (SQLite via Bun's built-in `bun:sqlite`, WAL mode + 5 s busy timeout). Several OS processes can open and write the file at once, so running `lazychat` in multiple terminals just works. Override with `--db <path>` or `LAZYCHAT_DB`.
 - **Multi-session sync on one machine.** Any number of terminals share the SQLite file. New messages, online names and typing state update every ~160 ms.
-- **Typing indicator.** When another session is typing, a six-frame Braille spinner (`⣾ ⣽ ⣻ ⢿ ⡿ ⣟`) appears **inside the chat transcript** right after the newest message — not in a bar under the chat — with `thinhphoenix đang nhập`. It scrolls with the conversation, and stops as soon as that session sends, clears the draft, or its 2.4 s typing lease expires.
+- **Typing indicator.** When another session is typing, a **six-dot Braille spinner** (`⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏`, 10 frames, six-dot cell U+2800–U+283F — never eight-dot glyphs like `⣾`) appears **inside the chat transcript** right after the newest message, not in a bar under the chat, with `thinhphoenix đang nhập`. It scrolls with the conversation, and stops as soon as that session sends, clears the draft, or its 2.4 s typing lease expires.
 - **BitTorrent tracker presence, built in.** Public trackers from trackerslist are enabled by default to discover sessions on other machines and show their online/typing state. No file or flag is needed; override or disable later only if you want to. See [BitTorrent presence](#bittorrent-presence).
 - **Newest messages load first.** The initial load is only the newest page of 30 messages. Scrolling to the top fetches the next older page while keeping your reading position anchored. On very tall terminals lazychat fills the viewport with older pages only if the newest page does not fill it.
 - **Markdown messages.** Bold, lists, quotes, links, inline code, and fenced code blocks with syntax highlighting.

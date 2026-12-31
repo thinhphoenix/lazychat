@@ -47,8 +47,12 @@ export function authorColor(name: string): string {
   return AUTHOR_COLORS[hash % AUTHOR_COLORS.length] ?? theme.secondary;
 }
 
-/** Six-frame Braille spinner used for the "đang nhập" typing indicator. */
-export const SPINNER_FRAMES = ["⣾", "⣽", "⣻", "⢿", "⡿", "⣟"] as const;
+/**
+ * Classic six-dot Braille spinner for the "đang nhập" typing indicator:
+ * ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏ — every frame uses only the six-dot Braille cell
+ * (U+2800–U+283F), unlike eight-dot glyphs such as ⣾.
+ */
+export const SPINNER_FRAMES = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"] as const;
 
 /** Semi-transparent black scrim shown behind modal dialogs. */
 export const SCRIM = RGBA.fromInts(0, 0, 0, 168);

@@ -110,7 +110,8 @@ async function openApp(
   return { open, setup, exits };
 }
 
-const SPINNER_PATTERN = "[⣾⣽⣻⢿⡿⣟]";
+// Classic 10-frame six-dot Braille spinner: ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏
+const SPINNER_PATTERN = "[⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏]";
 
 describe("App — chat flow", () => {
   test("first launch goes straight into chat; first message, typing indicator and incoming reply", async () => {

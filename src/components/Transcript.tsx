@@ -187,7 +187,7 @@ interface TranscriptProps {
   onBackgroundClick: () => void;
   /** Comma-separated names of sessions typing right now, or null when nobody is. */
   typingNames: string | null;
-  /** Current index into SPINNER_FRAMES (6-frame Braille spinner). */
+  /** Current index into SPINNER_FRAMES (10-frame six-dot Braille spinner). */
   spinnerFrame: number;
 }
 

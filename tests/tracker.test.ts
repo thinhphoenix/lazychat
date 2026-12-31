@@ -169,8 +169,25 @@ describe("createBootstrap", () => {
 });
 
 describe("format helpers", () => {
-  test("typing spinner uses exactly six Braille frames", () => {
-    expect([...SPINNER_FRAMES]).toEqual(["⣾", "⣽", "⣻", "⢿", "⡿", "⣟"]);
+  test("typing spinner uses the classic 10-frame six-dot Braille set", () => {
+    expect([...SPINNER_FRAMES]).toEqual([
+      "⠋",
+      "⠙",
+      "⠹",
+      "⠸",
+      "⠼",
+      "⠴",
+      "⠦",
+      "⠧",
+      "⠇",
+      "⠏",
+    ]);
+    // Six-dot Braille only: U+2800–U+283F, never eight-dot glyphs like ⣾ (U+28FE).
+    for (const frame of SPINNER_FRAMES) {
+      const code = frame.codePointAt(0) ?? 0x2800;
+      expect(code).toBeGreaterThanOrEqual(0x2800);
+      expect(code).toBeLessThanOrEqual(0x283f);
+    }
   });
 
   test("normalizes display names", () => {
