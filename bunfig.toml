@@ -1,0 +1,4 @@
+[test]
+# Real timers (SQLite polling, UDP presence, PTY-free renderer frames) make
+# some end-to-end TUI tests take a few seconds on a busy machine.
+timeout = 20000

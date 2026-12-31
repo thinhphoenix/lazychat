@@ -1,0 +1,58 @@
+{
+  "name": "@thinhphoenix/lazychat",
+  "version": "1.0.0",
+  "description": "Zero-setup, local-first single-room terminal chat built with OpenTUI, SQLite, and BitTorrent presence sync.",
+  "license": "MIT",
+  "author": "ThinhPhoenix",
+  "homepage": "https://github.com/thinhphoenix/lazychat#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thinhphoenix/lazychat.git"
+  },
+  "bugs": {
+    "url": "https://github.com/thinhphoenix/lazychat/issues"
+  },
+  "keywords": [
+    "chat",
+    "terminal",
+    "tui",
+    "opentui",
+    "sqlite",
+    "local-first",
+    "bittorrent",
+    "lazychat"
+  ],
+  "type": "module",
+  "bin": {
+    "lazychat": "./src/index.tsx"
+  },
+  "files": [
+    "src",
+    "trackers.txt",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "dev": "bun run src/index.tsx",
+    "start": "bun run src/index.tsx",
+    "typecheck": "bunx tsc --noEmit",
+    "test": "bun test",
+    "link": "bun link"
+  },
+  "dependencies": {
+    "@opentui/core": "^0.9.19",
+    "@opentui/react": "^0.9.19",
+    "react": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.4",
+    "@types/react": "^19",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "bun": ">=1.3.14"
+  }
+}

@@ -1,0 +1,23 @@
+# Built-in BitTorrent trackers for lazychat
+# Source: https://github.com/ngosang/trackerslist (trackers_best.txt)
+#
+# lazychat announces the single "general" room to these trackers by default so
+# you can just run `lazychat` and chat — no setup needed. They are used only
+# for session presence/typing sync; messages stay in ~/.lazychat/lazychat.db.
+#
+# One URL per line. Blank lines and lines starting with # are ignored.
+# Want a different list? Put it in ~/.lazychat/trackers.txt (overrides this
+# file), pass --trackers <file>, or use --no-tracker to stay offline.
+
+udp://tracker.opentrackr.org:1337/announce
+udp://open.stealth.si:80/announce
+udp://tracker.torrent.eu.org:451/announce
+udp://exodus.desync.com:6969/announce
+udp://tracker.qu.ax:6969/announce
+udp://tracker.theoks.net:6969/announce
+udp://tracker-udp.gbitt.info:80/announce
+udp://tracker.corpscorp.online:80/announce
+udp://tracker.startwork.cv:1337/announce
+udp://tracker.bittor.pw:1337/announce
+http://tracker.dler.com:6969/announce
+https://tracker.aburaya.live:443/announce
